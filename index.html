@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DrillCommander – Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --steel: #1a1e24;
+      --iron: #252b33;
+      --rust: #c0392b;
+      --amber: #e67e22;
+      --amber-glow: #f39c12;
+      --white: #f0ece4;
+      --muted: #8a8f96;
+      --border: #2e343d;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 39px,
+          rgba(255,255,255,0.015) 39px,
+          rgba(255,255,255,0.015) 40px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 79px,
+          rgba(255,255,255,0.015) 79px,
+          rgba(255,255,255,0.015) 80px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--amber);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      animation: pulse-icon 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-icon {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230,126,34,0); }
+      50% { box-shadow: 0 0 20px 4px rgba(230,126,34,0.3); }
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+
+    .logo-text span {
+      color: var(--amber);
+    }
+
+    nav a {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 32px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--amber); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px 80px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--amber);
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 10vw, 96px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--amber);
+      -webkit-text-stroke: 0px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.8;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .divider-line {
+      height: 1px;
+      background: linear-gradient(90deg, var(--amber) 0%, var(--border) 60%, transparent 100%);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 40px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 32px;
+    }
+
+    /* ── FAQ ── */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      background: var(--steel);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .faq-item:hover {
+      border-color: var(--amber);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 20px 24px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-question:hover { color: var(--amber-glow); }
+
+    .faq-icon {
+      font-size: 20px;
+      color: var(--amber);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      padding: 0 24px;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      padding: 0 24px 20px;
+    }
+
+    /* ── CONTACT ── */
+    .contact-card {
+      background: var(--steel);
+      border: 1px solid var(--border);
+      padding: 40px;
+      display: flex;
+      align-items: flex-start;
+      gap: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--amber), var(--rust));
+    }
+
+    .contact-icon {
+      font-size: 36px;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .contact-body h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .contact-body p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 420px;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--amber);
+      text-decoration: none;
+      border: 1px solid var(--amber);
+      padding: 10px 20px;
+      letter-spacing: 1px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .email-link:hover {
+      background: var(--amber);
+      color: var(--black);
+    }
+
+    /* ── PRIVACY ── */
+    .privacy-block {
+      background: var(--steel);
+      border: 1px solid var(--border);
+      padding: 40px;
+    }
+
+    .privacy-block h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+
+    .privacy-block p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.9;
+    }
+
+    .privacy-block p:last-child { margin-bottom: 0; }
+
+    .privacy-block strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 30px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    footer p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0 20px; }
+      .hero, section, .divider { padding-left: 20px; padding-right: 20px; }
+      .contact-card { flex-direction: column; gap: 16px; padding: 28px; }
+      .privacy-block { padding: 28px; }
+      footer { padding: 24px 20px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">⬡</div>
+      <div class="logo-text">Drill<span>Commander</span></div>
+    </div>
+    <nav>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </header>
+
+  <div class="hero fade-in">
+    <div class="hero-label">Support Center</div>
+    <h1>We've Got You<br /><em>Covered.</em></h1>
+    <p class="hero-sub">Find answers to common questions, get in touch with our team, or review our privacy practices below.</p>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div></div>
+
+  <!-- FAQ -->
+  <section id="faq" class="fade-in">
+    <div class="section-label">// 01 — FAQ</div>
+    <h2>Common Questions</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What does DrillCommander do?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">DrillCommander is an AI-powered drilling pressure calculator and advisor for oil and gas professionals. It helps you make faster, more accurate decisions on the rig with real-time calculations and intelligent recommendations.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is my data stored or shared?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">No. DrillCommander does not store your operational data on our servers. All calculations are performed locally or via secure, encrypted requests. We do not sell or share your data with any third parties.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Which platforms is DrillCommander available on?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">DrillCommander is currently available on iOS. Android support is planned for a future release.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          The app crashed or won't load. What do I do?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Try force-closing and reopening the app. If the issue persists, delete and reinstall from the App Store. If you're still experiencing problems, contact our support team with your device model and iOS version and we'll investigate promptly.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I request a new feature?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">We'd love to hear from you. Send your feature request to our support email and we review all suggestions when planning updates.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"><div class="divider-line"></div></div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-in">
+    <div class="section-label">// 02 — Contact</div>
+    <h2>Get in Touch</h2>
+    <div class="contact-card">
+      <div class="contact-icon">✉</div>
+      <div class="contact-body">
+        <h3>Email Support</h3>
+        <p>Our support team typically responds within 1–2 business days. Please include your device model, iOS version, and a brief description of your issue.</p>
+        <a class="email-link" href="mailto:support@drillcommander.com">
+          → support@drillcommander.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="divider-line"></div></div>
+
+  <!-- PRIVACY -->
+  <section id="privacy" class="fade-in">
+    <div class="section-label">// 03 — Privacy</div>
+    <h2>Privacy Policy</h2>
+    <div class="privacy-block">
+      <h3>Your Privacy Matters</h3>
+      <p><strong>Last updated: February 2026</strong></p>
+      <p>DrillCommander ("we," "us," or "our") is committed to protecting your privacy. This policy describes what information we collect, how we use it, and your rights regarding that information.</p>
+      <p><strong>Information We Collect:</strong> We may collect basic usage analytics (e.g., crash reports, session frequency) to improve the app experience. We do not collect personally identifiable information unless you voluntarily contact us for support.</p>
+      <p><strong>Operational Data:</strong> Drilling parameters and calculations entered into the app are processed locally on your device or via encrypted connections. This data is not stored on our servers or shared with any third parties.</p>
+      <p><strong>Third-Party Services:</strong> DrillCommander may use third-party SDKs for analytics or crash reporting. These services operate under their own privacy policies and are selected for their commitment to data minimization.</p>
+      <p><strong>Contact & Support:</strong> If you email us for support, we retain your correspondence only as long as necessary to resolve your issue.</p>
+      <p><strong>Changes to This Policy:</strong> We may update this policy periodically. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+      <p>Questions? Contact us at <a href="mailto:support@drillcommander.com" style="color: var(--amber);">support@drillcommander.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 DrillCommander. All rights reserved.</p>
+    <p>Built for the field. <a href="#privacy">Privacy Policy</a></p>
+  </footer>
+
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
